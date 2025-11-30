@@ -1,0 +1,11 @@
+tensorflow
+prophet
+statsmodels
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+jupyter
+keras-tuner

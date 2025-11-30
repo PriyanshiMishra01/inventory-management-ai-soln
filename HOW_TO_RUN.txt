@@ -1,0 +1,165 @@
+==============================================================================
+HOW TO RUN: PIZZA RESTAURANT INVENTORY OPTIMIZATION
+==============================================================================
+
+This project offers TWO ways to run the inventory prediction system:
+1. Console Mode (Simple scripts)
+2. Web Dashboard Mode (Modern UI with AI Advisor)
+
+==============================================================================
+OPTION 1: CONSOLE MODE (Quick Testing)
+==============================================================================
+
+1. PREREQUISITES
+----------------
+Python 3.8+ with packages: pandas, numpy, tensorflow, scikit-learn, matplotlib
+
+Install all at once:
+    pip install -r requirements.txt
+
+2. RUNNING THE REAL-TIME SIMULATION (RECOMMENDED)
+--------------------------------------------------
+This generates "Forecast vs Actual" comparison and inventory recommendations.
+
+    1. Open Command Prompt / Terminal
+    2. Navigate to Code directory:
+       cd Code
+    3. Run the simulation:
+       python realtime_simulation.py
+
+    OUTPUT:
+    - Console: Daily progress with predictions and orders
+    - File: Results/simulation_report.csv (detailed inventory report)
+
+3. RUNNING INDIVIDUAL MODELS (LSTM, PROPHET)
+---------------------------------------------
+For model training and evaluation only.
+
+    Option A: Batch File (Windows)
+    -------------------------------
+    1. Double-click "RUN_SIMPLE.bat"
+    2. Choose: 1=LSTM, 2=Prophet, 3=Simulation
+
+    Option B: Direct Python
+    -----------------------
+    cd Code
+    python simple_lstm.py         # For LSTM model
+    python simple_prophet.py      # For Prophet model (if exists)
+
+4. VIEWING CONSOLE RESULTS
+---------------------------
+All results are saved in the "Results" folder:
+- simulation_report.csv : Inventory strategy report
+- LSTM_Results.png      : LSTM performance graphs
+- Prophet_Results.png   : Prophet performance graphs
+
+==============================================================================
+OPTION 2: WEB DASHBOARD MODE (Full-Featured AI Experience)
+==============================================================================
+
+For a modern, visual interface with AI Advisor and ingredient planning.
+
+1. PREREQUISITES
+----------------
+- Python 3.8+
+- Node.js 16+ and npm
+
+2. START THE BACKEND (FLASK API)
+---------------------------------
+    1. Open Terminal #1
+    2. cd backend
+    3. pip install -r requirements.txt
+    4. python app.py
+    
+    Wait for: "Model Initialized. Simulation starting..."
+
+3. START THE FRONTEND (REACT DASHBOARD)
+----------------------------------------
+    1. Open Terminal #2 (keep backend running)
+    2. cd frontend
+    3. npm install  (first time only)
+    4. npm run dev
+    
+    Opens at: http://localhost:5173
+
+4. WEB DASHBOARD FEATURES
+--------------------------
+✅ Real-time stock tracking with charts
+✅ AI Advisor - explains ORDER/WAIT decisions
+✅ Ingredient breakdown - Dough, Cheese, Sauce, Toppings
+✅ Business Intelligence - Days of Supply, Waste Risk
+✅ Live accuracy tracking - MAPE & RMSE updated daily
+✅ Waste savings calculator - See kg/L saved vs naive ordering
+
+For detailed web dashboard instructions, see HOW_TO_RUN_WEB_APP.txt
+
+==============================================================================
+COMPARISON: CONSOLE VS WEB
+==============================================================================
+
+Console Mode:
+✅ Quick to run
+✅ Good for batch processing
+✅ Generates CSV reports
+❌ No visual interface
+❌ No AI explanations
+
+Web Dashboard Mode:
+✅ Visual charts and metrics
+✅ AI Advisor with plain-English recommendations
+✅ Ingredient-level planning
+✅ Interactive simulation
+❌ Requires Node.js setup
+
+==============================================================================
+TROUBLESHOOTING
+==============================================================================
+
+Problem: "Module not found" error
+Solution: Run "pip install -r requirements.txt" in project root
+
+Problem: Web dashboard won't load
+Solution: Ensure BOTH backend (port 5000) and frontend (port 5173) are running
+
+Problem: CORS errors
+Solution: Backend should have flask-cors installed (check requirements.txt)
+
+Problem: No data in charts
+Solution: Simulate more days by clicking "Simulate Next Day" multiple times
+
+==============================================================================
+PROJECT STRUCTURE
+==============================================================================
+
+Project/
+├── Code/
+│   ├── simple_lstm.py          # LSTM model training
+│   ├── realtime_simulation.py  # Console simulation
+│   ├── inventory_strategy.py   # Reorder point logic
+│   └── dataset/                # CSV data files
+├── backend/
+│   ├── app.py                  # Flask API server
+│   ├── model_service.py        # Model + simulation engine
+│   └── requirements.txt        # Python dependencies
+├── frontend/
+│   ├── src/App.jsx             # React dashboard
+│   └── package.json            # Node dependencies
+├── Results/
+│   └── simulation_report.csv   # Simulation output
+├── README.md                   # Full documentation
+├── HOW_TO_RUN.txt              # This file
+├── HOW_TO_RUN_WEB_APP.txt      # Detailed web instructions
+└── SIMPLE_README.md            # Quick start guide
+
+==============================================================================
+FOR ACADEMIC SUBMISSION
+==============================================================================
+
+Include:
+1. README.md (project overview)
+2. Results/simulation_report.csv (forecast vs actual evidence)
+3. Screenshots of web dashboard showing:
+   - AI recommendations
+   - Ingredient breakdown
+   - Business Intelligence metrics (MAPE, RMSE, Days of Supply)
+4. (Optional) Video recording of simulation in action

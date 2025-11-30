@@ -1,0 +1,123 @@
+==============================================================================
+HOW TO RUN: LIVE INVENTORY DASHBOARD (REACT + FLASK)
+==============================================================================
+
+This project includes a modern Web Dashboard for AI-powered inventory management.
+
+FEATURES:
+---------
+✅ Real-time Demand Prediction (LSTM)
+✅ AI Advisor - Plain-English recommendations
+✅ Ingredient Planning - Dough, Cheese, Sauce, Toppings breakdown
+✅ Business Intelligence - Days of Supply, Waste Risk, Live MAPE/RMSE
+✅ Interactive Charts - Stock vs Predicted vs Actual
+✅ Waste Savings Calculator - See kg/L saved vs naive ordering
+
+1. PREREQUISITES
+----------------
+- Python 3.8+
+- Node.js 16+ & npm (for the React frontend)
+
+2. START THE BACKEND (FLASK API)
+--------------------------------
+The backend runs the LSTM model and manages the simulation.
+
+    1. Open a Terminal.
+    2. Navigate to the backend folder:
+       cd backend
+    3. Install Python dependencies:
+       pip install -r requirements.txt
+    4. Run the server:
+       python app.py
+
+    > Wait for the message: "Model Initialized. Simulation starting..."
+    > The server will be at http://localhost:5000
+
+3. START THE FRONTEND (REACT DASHBOARD)
+---------------------------------------
+The frontend provides the visual interface.
+
+    1. Open a NEW Terminal (keep the backend running).
+    2. Navigate to the frontend folder:
+       cd frontend
+    3. Install Node dependencies (first time only):
+       npm install
+    4. Start the development server:
+       npm run dev
+
+    > The dashboard will open at http://localhost:5173
+
+4. USING THE DASHBOARD
+----------------------
+
+HEADER:
+- See the current "Simulation Date"
+- Click "Simulate Next Day" to advance time
+
+PRIMARY METRICS:
+- Current Stock Level (with progress bar to target)
+- Predicted Demand (tomorrow's forecast)
+- AI Recommendation (ORDER or WAIT with quantity)
+
+AI ADVISOR PANEL:
+- Explains WHY an action is recommended
+- "Risk of Understocking" -> Order now to ensure supply
+- "Waste Prevention" -> Wait to avoid overstocking
+
+BUSINESS INTELLIGENCE:
+- Supply Health: Days of supply remaining (Red < 2 days)
+- Waste Monitor: Units at risk of spoilage (> 3 days stock)
+- Model Accuracy: Live MAPE and RMSE updating daily
+
+KITCHEN VIEW:
+- Ingredients Needed for Tomorrow (kg/L breakdown)
+- Waste Savings: Shows exact kg/L saved by using AI vs average
+
+CHART:
+- Blue Line: Stock Level over time
+- Purple Line: Predicted Demand
+- Green Line: Actual Demand
+- Watch them update as you simulate days!
+
+5. HOW THE AI WORKS
+-------------------
+1. LSTM model predicts tomorrow's demand using last 7 days
+2. Inventory strategy calculates:
+   - Safety Stock (buffer for uncertainty)
+   - Reorder Point (when to order)
+   - Target Stock (optimal level)
+3. If Current Stock < Reorder Point → ORDER
+4. Otherwise → WAIT (to prevent waste)
+
+6. RECIPE USED FOR INGREDIENT BREAKDOWN
+---------------------------------------
+Per 1 Pizza Order:
+- Dough: 0.25 kg
+- Cheese: 0.10 kg
+- Sauce: 0.05 L
+- Toppings: 0.08 kg
+
+Multiplied by predicted orders = total procurement needed.
+
+TROUBLESHOOTING
+---------------
+Issue: Frontend says "Loading System..."
+Fix: Ensure Backend (python app.py) is running and shows "Model Initialized"
+
+Issue: CORS errors in browser console
+Fix: Backend should have flask-cors installed (in requirements.txt)
+
+Issue: "Module not found" errors
+Fix Backend: pip install -r backend/requirements.txt
+Fix Frontend: cd frontend && npm install
+
+Issue: Port 5000 already in use
+Fix: Change port in backend/app.py (line: app.run(port=5000))
+
+Issue: Graphs not showing
+Fix: Data might be limited. Simulate more days to see trends.
+
+STOPPING THE SERVERS
+--------------------
+Backend: Press Ctrl+C in the backend terminal
+Frontend: Press Ctrl+C in the frontend terminal
